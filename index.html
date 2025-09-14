@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wealth Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Wealth Tracker</h1>
+    <div class="totals">
+      <span id="chip-salary">Salary: ₹0</span>
+      <span id="chip-cash">Cash: ₹0</span>
+      <span id="chip-bank">Bank: ₹0</span>
+      <span id="chip-invest">Investment: ₹0</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="budget">Budget</button>
+    <button class="tab-btn" data-tab="salary">Salary</button>
+    <button class="tab-btn" data-tab="cash">Cash</button>
+    <button class="tab-btn" data-tab="bank">Bank</button>
+    <button class="tab-btn" data-tab="investment">Investment</button>
+    <button class="tab-btn" data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab-panel active">
+      <div class="grid">
+        <div class="card"><h3>Overview</h3>
+          <ul class="overview">
+            <li><strong>Salary Balance</strong><span id="db-salary">₹0</span></li>
+            <li><strong>Cash Balance</strong><span id="db-cash">₹0</span></li>
+            <li><strong>Bank Total</strong><span id="db-bank">₹0</span></li>
+            <li><strong>Investment Total</strong><span id="db-invest">₹0</span></li>
+          </ul>
+        </div>
+        <div class="card"><h3>Budget Summary</h3><div id="db-budget-summary"></div></div>
+        <div class="card"><h3>This Month Transfers</h3><ul id="db-month-transfers"></ul></div>
+        <div class="card"><h3>Recent Expenses</h3><ul id="db-recent-expenses"></ul></div>
+      </div>
+    </section>
+
+    <!-- BUDGET -->
+    <section id="budget" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h3>Allocate Budget</h3>
+          <form id="form-budget">
+            <input name="category" placeholder="Category" required>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <select name="source" required>
+              <option value="salary">Salary</option>
+              <option value="cash">Cash</option>
+            </select>
+            <button type="submit">Add Allocation</button>
+          </form>
+          <hr/>
+          <table class="table" id="tbl-budgets">
+            <thead>
+              <tr><th>Category</th><th>Amount</th><th>Source</th><th>Used</th><th>Left</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Expenses</h3>
+          <form id="form-expense">
+            <input name="desc" placeholder="Description" required>
+            <input name="category" list="budget-cats" placeholder="Category" required>
+            <datalist id="budget-cats"></datalist>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <select name="source" required>
+              <option value="salary">Salary</option>
+              <option value="cash">Cash</option>
+            </select>
+            <button type="submit">Add Expense</button>
+          </form>
+          <hr/>
+          <table class="table" id="tbl-expenses">
+            <thead>
+              <tr><th>Done</th><th>Desc</th><th>Category</th><th>Amount</th><th>Source</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Expenses Done</h3>
+          <table class="table" id="tbl-expenses-done">
+            <thead><tr><th>Desc</th><th>Category</th><th>Amount</th><th>Source</th><th>Date</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div id="budget-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALARY -->
+    <section id="salary" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h3>Add Salary</h3>
+          <form id="form-salary-inflow">
+            <input type="date" name="date" required>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <button type="submit">Add Salary</button>
+          </form>
+          <h4>Total Salary: <span id="salary-total">₹0</span></h4>
+          <div id="salary-balance-breakdown" class="muted"></div>
+          <table class="table" id="tbl-salary-inflows"><thead><tr><th>Date</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="card"><h3>Salary Budgets</h3><div id="salary-budgets"></div><h4>Done</h4><ul id="salary-done-exp"></ul></div>
+        <div class="card">
+          <h3>Transfer Salary</h3>
+          <form id="form-salary-to-bank">
+            <select name="bank" required id="salary-bank-options"></select>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <button type="submit">→ Bank</button>
+          </form>
+          <form id="form-salary-to-invest" class="mt">
+            <select name="platform" required id="salary-invest-options"></select>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <button type="submit">→ Invest</button>
+          </form>
+          <h4>Transfers Log</h4><ul id="salary-transfer-log"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASH -->
+    <section id="cash" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h3>Add Cash</h3>
+          <form id="form-cash-inflow">
+            <input type="date" name="date" required>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <button type="submit">Add Cash</button>
+          </form>
+          <h4>Total Cash: <span id="cash-total">₹0</span></h4>
+          <div id="cash-balance-breakdown" class="muted"></div>
+          <table class="table" id="tbl-cash-inflows"><thead><tr><th>Date</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="card"><h3>Cash Budgets</h3><div id="cash-budgets"></div><h4>Done</h4><ul id="cash-done-exp"></ul></div>
+        <div class="card">
+          <h3>Transfer Cash</h3>
+          <form id="form-cash-to-bank">
+            <select name="bank" required id="cash-bank-options"></select>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <button type="submit">→ Bank</button>
+          </form>
+          <form id="form-cash-to-invest" class="mt">
+            <select name="platform" required id="cash-invest-options"></select>
+            <input type="number" name="amount" placeholder="Amount ₹" step="0.01" required>
+            <button type="submit">→ Invest</button>
+          </form>
+          <h4>Transfers Log</h4><ul id="cash-transfer-log"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANK -->
+    <section id="bank" class="tab-panel">
+      <div class="grid">
+        <div class="card"><h3>This Month Bank</h3><ul id="bank-month"></ul></div>
+        <div class="card"><h3>Bank Balances</h3>
+          <form id="form-add-bank">
+            <input id="newBankName" placeholder="New Bank Name" required>
+            <button type="submit">Add Bank</button>
+          </form>
+          <table class="table" id="tbl-banks"><thead><tr><th>Bank</th><th>Manual</th><th>From Salary</th><th>From Cash</th><th>Total</th><th>Add Manual</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTMENT -->
+    <section id="investment" class="tab-panel">
+      <div class="grid">
+        <div class="card"><h3>Investments</h3>
+          <form id="form-add-invest">
+            <input id="newInvestName" placeholder="New Investment" required>
+            <button type="submit">Add Invest</button>
+          </form>
+          <table class="table" id="tbl-invest"><thead><tr><th>Platform</th><th>Manual</th><th>From Salary</th><th>From Cash</th><th>Total</th><th>Add Manual</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="tab-panel">
+      <div class="grid">
+        <div class="card"><h3>Import / Export Data</h3>
+          <button id="btn-export">Export JSON</button>
+          <input type="file" id="importFile">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button id="btn-reset" class="danger">Reset All Data</button>
+    <span class="muted">Saved locally.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

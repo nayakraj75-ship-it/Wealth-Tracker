@@ -1,0 +1,171 @@
+:root {
+  --clr-dark:  #114563;   /* deep navy blue */
+  --clr-mid:   #196BA5;   /* medium blue */
+  --clr-light: #35A0DC;   /* sky blue */
+  --clr-bg:    #FAF5B9;   /* pale yellow background */
+  --clr-muted: #EAF3FF;   /* soft light blue for subtle areas */
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: var(--clr-bg);
+  color: #222;
+}
+
+/* HEADER */
+.app-header {
+  background: var(--clr-dark);
+  color: white;
+  padding: 1rem;
+}
+.app-header h1 {
+  margin: 0;
+}
+.app-header .totals {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.app-header .totals span {
+  background: var(--clr-mid);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: white;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  border-bottom: 3px solid var(--clr-mid);
+  background: var(--clr-light);
+}
+.tab-btn {
+  flex: 1;
+  padding: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--clr-dark);
+}
+.tab-btn.active {
+  background: var(--clr-dark);
+  color: white;
+}
+
+/* PANELS */
+.tab-panel {
+  display: none;
+  padding: 1rem;
+}
+.tab-panel.active {
+  display: block;
+}
+
+/* GRID + CARDS */
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+@media(min-width:700px){
+  .grid { grid-template-columns: repeat(2,1fr); }
+}
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* TABLES */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+.table th, .table td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+}
+.table th {
+  background: var(--clr-light);
+  color: var(--clr-dark);
+}
+
+/* BUTTONS */
+button {
+  background: var(--clr-mid);
+  color: white;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--clr-dark);
+}
+button.secondary {
+  background: var(--clr-light);
+  color: var(--clr-dark);
+}
+button.secondary:hover {
+  background: var(--clr-mid);
+  color: white;
+}
+button.danger {
+  background: #a33;
+}
+button.danger:hover {
+  background: #800;
+}
+
+/* FORMS */
+form .row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.5rem;
+}
+form label {
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+form input, form select {
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* FOOTER */
+.app-footer {
+  padding: 1rem;
+  text-align: center;
+  background: var(--clr-muted);
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+.app-footer .danger {
+  margin-bottom: 0.5rem;
+}
+
+/* MISC */
+.muted { color: #666; font-size: 0.85rem; }
+.badge {
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  background: var(--clr-light);
+  color: var(--clr-dark);
+}
+.progress {
+  background: var(--clr-muted);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress div {
+  height: 100%;
+  background: linear-gradient(to right, var(--clr-mid), var(--clr-light));
+}
